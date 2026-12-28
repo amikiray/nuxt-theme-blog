@@ -1,43 +1,63 @@
-// ./nuxt.config.ts
+import tailwindcss from '@tailwindcss/vite'
 
-import { defineNuxtConfig } from 'nuxt'
-
-// https://v3.nuxtjs.org/api/configuration/nuxt.config
 export default defineNuxtConfig({
-    modules: ['@nuxt/content', '@nuxtjs/tailwindcss', '@nuxtjs/style-resources'],
-    content: {
-        // https://content.nuxtjs.org/api/configuration
+  compatibilityDate: '2026-12-27',
+  modules: ['@nuxt/content'],
+  css: ['~/assets/css/main.css'],
+  app: {
+    head: {
+      htmlAttrs: {
+        lang: 'zh-CN',
+      },
+      meta: [
+        { name: 'theme-color', content: '#FFEEEE' },
+      ],
+    },
+  },
+  content: {
+    experimental: {
+      sqliteConnector: 'native',
+    },
+    build: {
+      markdown: {
+        toc: {
+          depth: 5,
+          searchDepth: 5,
+        },
         highlight: {
-            theme: {
-                // Default theme (same as single string)
-                default: 'github-light',
-                // Theme used if `html.dark`
-                dark: 'github-dark',
-            },
-            preload: [
-                'c',
-                'python',
-                'go',
-                'bash',
-            ]
+          theme: 'github-light',
+          langs: [
+            'js',
+            'jsx',
+            'json',
+            'ts',
+            'tsx',
+            'vue',
+            'css',
+            'scss',
+            'html',
+            'bash',
+            'shell',
+            'md',
+            'mdc',
+            'yaml',
+            'toml',
+            'c',
+            'cpp',
+            'python',
+            'go',
+            'rust',
+            'sql',
+            'dockerfile',
+            'nginx',
+            'diff',
+            'latex',
+          ],
         },
-        markdown: {
-            toc: {
-                depth: 5,
-                searchDepth: 5
-            },
-        }
+      },
     },
-    tailwindcss: {
-        cssPath: '~/assets/style/main.scss',
-    },
-    vite: {
-        css: {
-            preprocessorOptions: {
-                scss: {
-                    additionalData: '@import "~/assets/style/variables.scss";',
-                },
-            },
-        },
-    }
+  },
+  vite: {
+    plugins: [tailwindcss()],
+  },
 })
