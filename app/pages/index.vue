@@ -15,52 +15,67 @@ useSeoMeta({
     <h1 class="sr-only">{{ blog.title }}</h1>
 
     <!-- Pin the ω mouth to the exact same Y offset as CatMouth below Face on /blog -->
-    <div class="cat-face-anchor flex flex-col items-center justify-end">
+    <div class="cat-face-anchor flex flex-col items-center">
       <NuxtLink
         to="/blog"
         aria-label="Enter blog"
-        class="cat-face relative inline-flex flex-col items-center rounded-3xl px-8 pt-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link sm:px-14"
+        class="cat-face relative inline-flex items-center justify-center rounded-3xl px-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link sm:px-10"
       >
         <!-- Soft warm aura revealed gently on hover -->
         <span class="cat-aura pointer-events-none absolute inset-0 rounded-full" aria-hidden="true" />
 
-        <!-- Eyes row (> <) -->
-        <div class="cat-eyes relative z-10 flex items-center justify-center" aria-hidden="true">
-          <svg
-            class="cat-eye cat-eye-left"
-            viewBox="0 0 64 56"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
+        <!-- Round crescent-eyed cat face with connected ω mouth and soft pink muzzle -->
+        <svg
+          class="cat-face-svg relative z-10 block overflow-visible"
+          viewBox="0 0 260 192"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <filter id="cat-face-muzzle-blur" x="-35%" y="-35%" width="170%" height="170%">
+              <feGaussianBlur stdDeviation="8.5" />
+            </filter>
+            <clipPath id="cat-face-eye-left">
+              <circle cx="63" cy="58" r="37.5" />
+            </clipPath>
+            <clipPath id="cat-face-eye-right">
+              <circle cx="197" cy="58" r="37.5" />
+            </clipPath>
+          </defs>
+
+          <!-- Soft airbrushed Siamese-style muzzle blush bridging between eyes and under ω -->
+          <path
+            class="cat-muzzle"
+            d="M 105 70 C 107 45, 153 45, 155 70 C 157 95, 187 99, 191 122 C 195 147, 166 164, 130 164 C 94 164, 65 147, 69 122 C 73 99, 103 95, 105 70 Z"
+            filter="url(#cat-face-muzzle-blur)"
+          />
+
+          <g class="cat-lineart">
+            <!-- Left eye: white interior + clipped dark pupil + outer rim on top to prevent hairline seams -->
+            <circle cx="63" cy="58" r="37.5" fill="#ffffff" />
+            <g clip-path="url(#cat-face-eye-left)">
+              <circle class="cat-pupil" cx="71.6" cy="51.4" r="35.3" fill="currentColor" />
+            </g>
+            <circle cx="63" cy="58" r="42.25" stroke="currentColor" stroke-width="10.5" />
+
+            <!-- Right eye (horizontal mirror) -->
+            <circle cx="197" cy="58" r="37.5" fill="#ffffff" />
+            <g clip-path="url(#cat-face-eye-right)">
+              <circle class="cat-pupil" cx="188.4" cy="51.4" r="35.3" fill="currentColor" />
+            </g>
+            <circle cx="197" cy="58" r="42.25" stroke="currentColor" stroke-width="10.5" />
+
+            <!-- Connected plump ω mouth joining the lower-inner rim of both eyes -->
             <path
-              d="M12 10 L50 28 L12 46"
+              d="M 86 96 C 78 113, 89 132, 108 132 C 120 132, 127.5 123, 130 111.5 C 132.5 123, 140 132, 152 132 C 171 132, 182 113, 174 96"
               stroke="currentColor"
-              stroke-width="8"
+              stroke-width="10.2"
               stroke-linecap="round"
               stroke-linejoin="round"
             />
-          </svg>
-
-          <svg
-            class="cat-eye cat-eye-right"
-            viewBox="0 0 64 56"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M52 10 L14 28 L52 46"
-              stroke="currentColor"
-              stroke-width="8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </div>
-
-        <!-- Signature ω cat mouth (matching CatMouth's padding and exact position on /blog) -->
-        <div class="nyaa-pair relative z-10 mt-3 inline-flex items-center justify-center px-2 py-1 sm:mt-4" aria-hidden="true">
-          <CatOmega class="nyaa-svg" />
-        </div>
+          </g>
+        </svg>
       </NuxtLink>
     </div>
   </main>
@@ -68,16 +83,21 @@ useSeoMeta({
 
 <style scoped>
 .cat-face-anchor {
-  --cat-face-pb: 0.75rem;
-  /* Matches Face min-height + CatMouth gap + py-1 (0.5rem) + CatOmega height, plus link bottom padding */
-  min-height: calc(
-    var(--cat-face-height) + var(--cat-mouth-gap) + 0.5rem + var(--cat-mouth-height) + var(--cat-face-pb)
+  --face-w: calc(var(--cat-mouth-width) * 2.85);
+  --face-pad-top: 1rem;
+  /* Visual bottom of the ω stroke sits at y = 137.1 in the 260×192 viewBox */
+  --face-mouth-bottom-in-svg: calc(var(--face-w) * 137.1 / 260);
+  /* Match visual bottom of CatOmega's ω stroke (y = 47.75 / 52) below Face on /blog */
+  --blog-mouth-bottom: calc(
+    var(--cat-face-height) + var(--cat-mouth-gap) + 0.25rem + var(--cat-mouth-height) * 47.75 / 52
   );
+  padding-top: max(0px, calc(var(--blog-mouth-bottom) - var(--face-mouth-bottom-in-svg) - var(--face-pad-top)));
 }
 
 .cat-face {
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
-  padding-bottom: var(--cat-face-pb);
+  padding-top: var(--face-pad-top);
+  padding-bottom: 0.25rem;
   transition: transform 0.28s var(--ease-silk);
 }
 
@@ -104,59 +124,64 @@ useSeoMeta({
   transform: scale(1);
 }
 
-.cat-eyes {
-  gap: clamp(3rem, 12vw, 6.5rem);
-  color: var(--color-accent);
-}
-
-.cat-eye {
-  width: clamp(2.75rem, 9vw, 4.25rem);
+.cat-face-svg {
+  width: var(--face-w);
   height: auto;
-  transform-origin: center;
-  transition: transform 0.42s var(--ease-silk);
-}
-
-/* Gentle affectionate squint when hovered, without harsh overshoot */
-.cat-face:hover .cat-eye-left,
-.cat-face:focus-visible .cat-eye-left {
-  transform: translateY(-2px) scaleY(0.92) rotate(3deg);
-}
-
-.cat-face:hover .cat-eye-right,
-.cat-face:focus-visible .cat-eye-right {
-  transform: translateY(-2px) scaleY(0.92) rotate(-3deg);
-}
-
-.nyaa-svg {
-  transform-origin: center top;
+  aspect-ratio: 260 / 192;
+  transform-origin: center 55%;
   transition:
     transform 0.42s var(--ease-silk),
     filter 0.42s var(--ease-silk);
 }
 
-.cat-face:hover .nyaa-svg,
-.cat-face:focus-visible .nyaa-svg {
-  transform: scale(1.04);
-  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--color-link) 28%, transparent));
+.cat-face:hover .cat-face-svg,
+.cat-face:focus-visible .cat-face-svg {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--color-link) 22%, transparent));
+}
+
+.cat-lineart {
+  color: var(--color-ink);
+}
+
+.cat-muzzle {
+  fill: var(--color-surface-ear-tip, #ffb6b6);
+  opacity: 0.56;
+  transition: opacity 0.42s var(--ease-silk);
+}
+
+.cat-face:hover .cat-muzzle,
+.cat-face:focus-visible .cat-muzzle {
+  opacity: 0.72;
+}
+
+.cat-pupil {
+  transition: transform 0.42s var(--ease-silk);
+}
+
+/* Subtle upward gaze on hover to brighten the white lower crescent */
+.cat-face:hover .cat-pupil,
+.cat-face:focus-visible .cat-pupil {
+  transform: translateY(-2.2px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cat-face,
   .cat-aura,
-  .cat-eye,
-  .nyaa-svg {
+  .cat-face-svg,
+  .cat-muzzle,
+  .cat-pupil {
     transition: none;
   }
 
+  .cat-aura,
   .cat-face:active,
   .cat-face:hover .cat-aura,
   .cat-face:focus-visible .cat-aura,
-  .cat-face:hover .cat-eye-left,
-  .cat-face:focus-visible .cat-eye-left,
-  .cat-face:hover .cat-eye-right,
-  .cat-face:focus-visible .cat-eye-right,
-  .cat-face:hover .nyaa-svg,
-  .cat-face:focus-visible .nyaa-svg {
+  .cat-face:hover .cat-face-svg,
+  .cat-face:focus-visible .cat-face-svg,
+  .cat-face:hover .cat-pupil,
+  .cat-face:focus-visible .cat-pupil {
     transform: none;
     filter: none;
   }
