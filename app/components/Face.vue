@@ -26,10 +26,10 @@ function isTagActive(tag: string): boolean {
 
 <template>
   <div class="md:px-4">
-    <section class="face-terminal mx-auto max-w-3xl text-sm text-white md:rounded md:text-base" aria-label="Tag filter terminal">
-      <div class="face-mask flex min-h-[var(--cat-face-height)] flex-col justify-center p-4 leading-[1.65] md:rounded md:px-6 md:py-5">
+    <section class="face-terminal mx-auto max-w-3xl text-xs text-white md:rounded md:text-sm" aria-label="Tag filter terminal">
+      <div class="face-mask flex flex-col justify-center px-4 py-2.5 leading-[1.55] md:rounded md:px-5 md:py-3">
         <p class="m-0">{{ blog.terminalHost }}:~$ tags</p>
-        <nav aria-label="Article tags" class="flex flex-wrap items-baseline gap-x-4 gap-y-0">
+        <nav aria-label="Article tags" class="flex flex-wrap items-baseline gap-x-3.5 gap-y-0">
           <NuxtLink
             v-for="tag in tags"
             :key="tag"
@@ -58,24 +58,24 @@ function isTagActive(tag: string): boolean {
 
 <style scoped>
 .face-terminal {
-  background-color: var(--color-link);
+  background-color: color-mix(in srgb, var(--color-link) 66%, white);
   background-image: radial-gradient(
-    color-mix(in srgb, var(--color-link) 96%, white),
-    color-mix(in srgb, var(--color-link) 65%, white)
+    color-mix(in srgb, var(--color-link) 72%, white),
+    color-mix(in srgb, var(--color-link) 50%, white)
   );
   font-family: var(--font-mono);
-  text-shadow: 0 1px 2px rgba(120, 35, 45, 0.22);
+  text-shadow: 0 1px 2px rgba(135, 42, 54, 0.22);
   box-shadow:
-    0 1px 2px color-mix(in srgb, var(--color-accent) 6%, transparent),
-    0 10px 26px -10px color-mix(in srgb, var(--color-link) 22%, var(--color-accent) 6%),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 1px 2px color-mix(in srgb, var(--color-accent) 4%, transparent),
+    0 10px 24px -10px color-mix(in srgb, var(--color-link) 20%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
 }
 
 .face-mask {
   background: repeating-linear-gradient(
     0deg,
-    color-mix(in srgb, var(--color-accent) 15%, transparent),
-    color-mix(in srgb, var(--color-accent) 15%, transparent) 1px,
+    color-mix(in srgb, var(--color-accent) 6%, transparent),
+    color-mix(in srgb, var(--color-accent) 6%, transparent) 1px,
     transparent 1px,
     transparent 2px
   );
