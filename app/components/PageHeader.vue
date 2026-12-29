@@ -104,12 +104,4 @@ const isBlogRoute = computed(() => route.path === '/blog' || route.path.startsWi
     opacity: 1;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-cursor {
-    animation: none;
-    opacity: 1;
-    transition: none;
-  }
-}
 </style>
