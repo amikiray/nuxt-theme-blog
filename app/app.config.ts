@@ -1,7 +1,7 @@
 export default defineAppConfig({
   blog: {
     title: 'Meow~',
-    brand: 'Aimkiray',
+    brand: 'Amikiray',
     description: 'Personal notes and technical articles.',
     terminalHost: 'root@amikiray',
     author: 'amikiray',
