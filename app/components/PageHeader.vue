@@ -12,9 +12,7 @@ const isBlogRoute = computed(() => route.path === '/blog' || route.path.startsWi
         to="/"
         :aria-label="`${blog.title} Home`"
         class="title inline-block whitespace-nowrap text-accent transition-opacity duration-200 ease-out hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
-      >
-        {{ blog.brand }}
-      </NuxtLink>
+      >{{ blog.brand }}<span class="brand-cursor" aria-hidden="true"></span></NuxtLink>
     </div>
 
     <nav aria-label="Main navigation" class="nav-list flex shrink-0 flex-nowrap items-center">
@@ -59,8 +57,7 @@ const isBlogRoute = computed(() => route.path === '/blog' || route.path.startsWi
   line-height: 1.25;
 }
 
-.title::after {
-  content: '';
+.brand-cursor {
   display: inline-block;
   box-sizing: border-box;
   width: 0.38em;
@@ -72,13 +69,12 @@ const isBlogRoute = computed(() => route.path === '/blog' || route.path.startsWi
   border-radius: max(1.5px, 0.055em);
   background-color: color-mix(in srgb, var(--color-link) 18%, transparent);
   transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out;
-  animation: terminal-blink 1.06s steps(1, end) infinite;
+  will-change: opacity;
+  animation: terminal-blink 1.06s linear infinite;
 }
 
-.title:hover::after,
-.title:focus-visible::after {
-  animation: none;
-  opacity: 1;
+.title:hover .brand-cursor,
+.title:focus-visible .brand-cursor {
   background-color: var(--color-link);
   box-shadow: 0 0 10px color-mix(in srgb, var(--color-link) 32%, transparent);
 }
@@ -98,16 +94,19 @@ const isBlogRoute = computed(() => route.path === '/blog' || route.path.startsWi
 }
 
 @keyframes terminal-blink {
-  0%, 100% {
+  0%, 48% {
     opacity: 1;
   }
-  50% {
+  50%, 98% {
     opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .title::after {
+  .brand-cursor {
     animation: none;
     opacity: 1;
     transition: none;
