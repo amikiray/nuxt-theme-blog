@@ -24,7 +24,7 @@ useSeoMeta({
         <!-- Recessed borderless oval face window nestled seamlessly in the pink cat-ear head -->
         <svg
           class="cat-face-svg relative z-10 block overflow-visible"
-          viewBox="0 0 400 312"
+          viewBox="0 0 424 320"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
@@ -53,61 +53,61 @@ useSeoMeta({
             </linearGradient>
 
             <filter id="cat-face-recess-soft" x="-25%" y="-25%" width="150%" height="150%">
-              <feGaussianBlur stdDeviation="9" />
+              <feGaussianBlur stdDeviation="10.5" />
             </filter>
             <filter id="cat-face-recess-rim" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="2.2" />
+              <feGaussianBlur stdDeviation="2.4" />
             </filter>
             <filter id="cat-face-muzzle-blur" x="-35%" y="-35%" width="170%" height="170%">
               <feGaussianBlur stdDeviation="8.5" />
             </filter>
 
             <clipPath id="cat-face-oval">
-              <ellipse cx="200" cy="156" rx="166" ry="124" />
+              <ellipse cx="212" cy="160" rx="204" ry="152" />
             </clipPath>
             <clipPath id="cat-face-eye-left">
-              <circle cx="133" cy="136" r="37.5" />
+              <circle cx="145" cy="136" r="37.5" />
             </clipPath>
             <clipPath id="cat-face-eye-right">
-              <circle cx="267" cy="136" r="37.5" />
+              <circle cx="279" cy="136" r="37.5" />
             </clipPath>
           </defs>
 
           <!-- Seamless ambient sakura-pink hood swell around the face opening (no hard outer edge) -->
-          <ellipse class="cat-hood-swell" cx="200" cy="153" rx="258" ry="196" fill="url(#cat-face-hood-swell)" />
+          <ellipse class="cat-hood-swell" cx="212" cy="156" rx="312" ry="236" fill="url(#cat-face-hood-swell)" />
 
           <!-- Subtle plush rim highlight along the lower outer hood lip -->
-          <ellipse cx="200" cy="158" rx="168" ry="126" stroke="url(#cat-face-rim-light)" stroke-width="3.5" />
+          <ellipse cx="212" cy="162" rx="206" ry="154" stroke="url(#cat-face-rim-light)" stroke-width="3.8" />
 
           <!-- Borderless recessed oval face window -->
-          <ellipse cx="200" cy="156" rx="166" ry="124" fill="url(#cat-face-skin)" />
+          <ellipse cx="212" cy="160" rx="204" ry="152" fill="url(#cat-face-skin)" />
 
           <g clip-path="url(#cat-face-oval)">
             <!-- Soft airbrushed Siamese-style muzzle blush bridging between eyes and under ω -->
             <path
               class="cat-muzzle"
-              d="M 175 148 C 177 123, 223 123, 225 148 C 227 173, 257 177, 261 200 C 265 225, 236 242, 200 242 C 164 242, 135 225, 139 200 C 143 177, 173 173, 175 148 Z"
+              d="M 187 148 C 189 123, 235 123, 237 148 C 239 173, 269 177, 273 200 C 277 225, 248 242, 212 242 C 176 242, 147 225, 151 200 C 155 177, 185 173, 187 148 Z"
               filter="url(#cat-face-muzzle-blur)"
             />
 
             <g class="cat-lineart">
               <!-- Left eye: white interior + clipped dark pupil + outer rim on top to prevent hairline seams -->
-              <circle cx="133" cy="136" r="37.5" fill="#ffffff" />
+              <circle cx="145" cy="136" r="37.5" fill="#ffffff" />
               <g clip-path="url(#cat-face-eye-left)">
-                <circle class="cat-pupil" cx="141.6" cy="129.4" r="35.3" fill="currentColor" />
+                <circle class="cat-pupil" cx="153.6" cy="129.4" r="35.3" fill="currentColor" />
               </g>
-              <circle cx="133" cy="136" r="42.25" stroke="currentColor" stroke-width="10.5" />
+              <circle cx="145" cy="136" r="42.25" stroke="currentColor" stroke-width="10.5" />
 
               <!-- Right eye (horizontal mirror) -->
-              <circle cx="267" cy="136" r="37.5" fill="#ffffff" />
+              <circle cx="279" cy="136" r="37.5" fill="#ffffff" />
               <g clip-path="url(#cat-face-eye-right)">
-                <circle class="cat-pupil" cx="258.4" cy="129.4" r="35.3" fill="currentColor" />
+                <circle class="cat-pupil" cx="270.4" cy="129.4" r="35.3" fill="currentColor" />
               </g>
-              <circle cx="267" cy="136" r="42.25" stroke="currentColor" stroke-width="10.5" />
+              <circle cx="279" cy="136" r="42.25" stroke="currentColor" stroke-width="10.5" />
 
               <!-- Connected plump ω mouth joining the lower-inner rim of both eyes -->
               <path
-                d="M 156 174 C 148 191, 159 210, 178 210 C 190 210, 197.5 201, 200 189.5 C 202.5 201, 210 210, 222 210 C 241 210, 252 191, 244 174"
+                d="M 168 174 C 160 191, 171 210, 190 210 C 202 210, 209.5 201, 212 189.5 C 214.5 201, 222 210, 234 210 C 253 210, 264 191, 256 174"
                 stroke="currentColor"
                 stroke-width="10.2"
                 stroke-linecap="round"
@@ -117,34 +117,34 @@ useSeoMeta({
 
             <!-- Velvety recessed shadow cast inward from the overhanging pink hood brow -->
             <ellipse
-              cx="200"
-              cy="166"
-              rx="171"
-              ry="128"
+              cx="212"
+              cy="171"
+              rx="210"
+              ry="157"
               stroke="#c87782"
               stroke-opacity="0.34"
-              stroke-width="18"
+              stroke-width="21"
               filter="url(#cat-face-recess-soft)"
             />
             <ellipse
-              cx="200"
-              cy="159"
-              rx="167"
-              ry="125"
+              cx="212"
+              cy="163"
+              rx="205"
+              ry="153"
               stroke="#b66b77"
               stroke-opacity="0.34"
-              stroke-width="4.2"
+              stroke-width="4.5"
               filter="url(#cat-face-recess-rim)"
             />
             <!-- Whisper-soft rose inner lip so the lower chin curve stays gently defined -->
             <ellipse
-              cx="200"
-              cy="156"
-              rx="166"
-              ry="124"
+              cx="212"
+              cy="160"
+              rx="204"
+              ry="152"
               stroke="#d89aa2"
               stroke-opacity="0.36"
-              stroke-width="2"
+              stroke-width="2.2"
             />
           </g>
         </svg>
@@ -155,10 +155,10 @@ useSeoMeta({
 
 <style scoped>
 .cat-face-anchor {
-  --face-w: clamp(17.25rem, calc(34vw + 10.5rem), 28rem);
+  --face-w: clamp(17.25rem, calc(34vw + 10.5rem), 28.5rem);
   --face-pad-top: 0.25rem;
-  /* Visual bottom of the ω stroke sits at y = 215.1 in the 400×312 viewBox */
-  --face-mouth-bottom-in-svg: calc(var(--face-w) * 215.1 / 400);
+  /* Visual bottom of the ω stroke sits at y = 215.1 in the 424×320 viewBox */
+  --face-mouth-bottom-in-svg: calc(var(--face-w) * 215.1 / 424);
   /* Match visual bottom of CatOmega's ω stroke (y = 47.75 / 52) below Face on /blog */
   --blog-mouth-bottom: calc(
     var(--cat-face-height) + var(--cat-mouth-gap) + 0.25rem + var(--cat-mouth-height) * 47.75 / 52
@@ -180,7 +180,7 @@ useSeoMeta({
 .cat-face-svg {
   width: var(--face-w);
   height: auto;
-  aspect-ratio: 400 / 312;
+  aspect-ratio: 424 / 320;
   transform-origin: center 55%;
   transition: transform 0.42s var(--ease-silk);
 }
