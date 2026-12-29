@@ -1,44 +1,39 @@
-<script setup lang="ts">
-const route = useRoute()
-const isHome = computed(() => normalizePath(route.path) === '/')
-</script>
-
 <template>
   <div class="main-container flex min-h-dvh flex-col">
     <PageHeader />
 
     <div class="cat-stage relative flex w-full flex-1 flex-col">
-      <!-- Single continuous SVG path for both ears + rounded cheeks + chin: zero ear-root seams, zero vertical walls -->
+      <!-- Single continuous edge-to-edge SVG cat-head arch: zero ear-root seams, zero 90° vertical side borders -->
       <svg
         class="cat-head-backdrop pointer-events-none select-none overflow-visible"
-        viewBox="0 0 1200 820"
+        viewBox="0 0 2000 1000"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
         <defs>
-          <!-- Soft warm-rose outer ambient lift around the entire sculpted cat head -->
-          <filter id="cat-head-outer-lift" x="-12%" y="-12%" width="124%" height="124%">
+          <!-- Soft warm-rose outer ambient lift strictly along the sweeping upper silhouette -->
+          <filter id="cat-head-outer-lift" x="-10%" y="-15%" width="120%" height="130%">
             <feDropShadow dx="0" dy="-2" stdDeviation="6" flood-color="#c87782" flood-opacity="0.08" />
-            <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#d48892" flood-opacity="0.12" />
+            <feDropShadow dx="0" dy="-5" stdDeviation="15" flood-color="#d48892" flood-opacity="0.11" />
           </filter>
 
           <!-- Multi-stage inward blurs producing a uniform sakura-pink rim diffusing smoothly inward -->
-          <filter id="cat-head-in-tight" x="-12%" y="-12%" width="124%" height="124%">
+          <filter id="cat-head-in-tight" x="-10%" y="-15%" width="120%" height="130%">
             <feGaussianBlur stdDeviation="12" />
           </filter>
-          <filter id="cat-head-in-mid" x="-16%" y="-16%" width="132%" height="132%">
+          <filter id="cat-head-in-mid" x="-12%" y="-18%" width="124%" height="136%">
             <feGaussianBlur stdDeviation="30" />
           </filter>
-          <filter id="cat-head-in-wide" x="-20%" y="-20%" width="140%" height="140%">
+          <filter id="cat-head-in-wide" x="-16%" y="-22%" width="132%" height="144%">
             <feGaussianBlur stdDeviation="58" />
           </filter>
-          <filter id="cat-head-sheen-blur" x="-10%" y="-10%" width="120%" height="120%">
+          <filter id="cat-head-sheen-blur" x="-8%" y="-10%" width="116%" height="120%">
             <feGaussianBlur stdDeviation="2.4" />
           </filter>
 
           <!-- Rapid-to-slow deepened blush strictly on upper ear tips melting into the uniform pink rim -->
-          <linearGradient id="cat-head-ear-tip-tint" x1="0" y1="10" x2="0" y2="148" gradientUnits="userSpaceOnUse">
+          <linearGradient id="cat-head-ear-tip-tint" x1="0" y1="8" x2="0" y2="148" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ffa2a2" stop-opacity="0.90" />
             <stop offset="20%" stop-color="#ffbbbb" stop-opacity="0.56" />
             <stop offset="48%" stop-color="#ffd2d2" stop-opacity="0.20" />
@@ -46,81 +41,86 @@ const isHome = computed(() => normalizePath(route.path) === '/')
             <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
           </linearGradient>
 
-          <!-- Soft overhead plush specular sheen hugging the curved contour -->
-          <linearGradient id="cat-head-rim-sheen" x1="0" y1="0" x2="0" y2="780" gradientUnits="userSpaceOnUse">
+          <!-- Soft overhead plush specular sheen hugging the sweeping arch and ears -->
+          <linearGradient id="cat-head-rim-sheen" x1="0" y1="0" x2="0" y2="520" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
-            <stop offset="55%" stop-color="#ffffff" stop-opacity="0.52" />
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18" />
+            <stop offset="65%" stop-color="#ffffff" stop-opacity="0.62" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35" />
           </linearGradient>
 
-          <!-- Homepage bottom fade: preserves the gentle rounded mochi chin above the footer -->
-          <linearGradient id="cat-head-fade-home" x1="0" y1="0" x2="0" y2="820" gradientUnits="userSpaceOnUse">
+          <!-- Mask out the lower closing edge of the outer-lift fill so no bottom shadow ever appears -->
+          <linearGradient id="cat-head-lift-fade" x1="0" y1="0" x2="0" y2="900" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-            <stop offset="72%" stop-color="#ffffff" stop-opacity="1" />
-            <stop offset="86%" stop-color="#ffffff" stop-opacity="0.62" />
-            <stop offset="96%" stop-color="#ffffff" stop-opacity="0.14" />
+            <stop offset="70%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="88%" stop-color="#ffffff" stop-opacity="0" />
             <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
           </linearGradient>
-          <mask id="cat-head-mask-home" maskUnits="userSpaceOnUse" x="-120" y="-80" width="1440" height="940">
-            <rect x="-120" y="-80" width="1440" height="940" fill="url(#cat-head-fade-home)" />
+          <mask id="cat-head-lift-mask" maskUnits="userSpaceOnUse" x="-160" y="-80" width="2320" height="1140">
+            <rect x="-160" y="-80" width="2320" height="1140" fill="url(#cat-head-lift-fade)" />
           </mask>
 
-          <!-- Content-page bottom fade: dissolves curved lower cheeks seamlessly into white before article text -->
-          <linearGradient id="cat-head-fade-content" x1="0" y1="0" x2="0" y2="820" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-            <stop offset="54%" stop-color="#ffffff" stop-opacity="1" />
-            <stop offset="70%" stop-color="#ffffff" stop-opacity="0.52" />
-            <stop offset="84%" stop-color="#ffffff" stop-opacity="0.12" />
-            <stop offset="92%" stop-color="#ffffff" stop-opacity="0" />
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-          </linearGradient>
-          <mask id="cat-head-mask-content" maskUnits="userSpaceOnUse" x="-120" y="-80" width="1440" height="940">
-            <rect x="-120" y="-80" width="1440" height="940" fill="url(#cat-head-fade-content)" />
-          </mask>
-
-          <!-- Single C1-continuous plush mochi cat-head contour (symmetric about x=600) -->
+          <!-- Open C1-continuous sweeping top contour (exact elliptical arcs meeting ears tangentially at x=750 & x=1250) -->
           <path
-            id="cat-head-path"
+            id="cat-head-contour"
             d="
-              M 600 114
-              L 636 114
-              C 664 114, 678 96, 694 64
-              L 718 22
-              Q 730 4, 742 22
-              L 774 78
-              C 792 108, 814 128, 862 140
-              C 1038 182, 1152 292, 1152 442
-              C 1152 594, 1022 710, 796 744
-              C 730 754, 666 758, 600 758
-              C 534 758, 470 754, 404 744
-              C 178 710, 48 594, 48 442
-              C 48 292, 162 182, 338 140
-              C 386 128, 408 108, 426 78
-              L 458 22
-              Q 470 4, 482 22
-              L 506 64
-              C 522 96, 536 114, 564 114
+              M -40 503.88
+              A 1120 620 0 0 1 750 129.64
+              C 798 123.6, 818 106, 836 74
+              L 864 24
+              Q 878 2, 892 24
+              L 916 68
+              C 932 98, 948 114, 976 114
+              L 1024 114
+              C 1052 114, 1068 98, 1084 68
+              L 1108 24
+              Q 1122 2, 1136 24
+              L 1164 74
+              C 1182 106, 1202 123.6, 1250 129.64
+              A 1120 620 0 0 1 2040 503.88
+            "
+          />
+
+          <!-- Closed interior fill shape beneath the sweeping arch (sides & bottom sit outside the visible border) -->
+          <path
+            id="cat-head-fill"
+            d="
+              M -40 503.88
+              A 1120 620 0 0 1 750 129.64
+              C 798 123.6, 818 106, 836 74
+              L 864 24
+              Q 878 2, 892 24
+              L 916 68
+              C 932 98, 948 114, 976 114
+              L 1024 114
+              C 1052 114, 1068 98, 1084 68
+              L 1108 24
+              Q 1122 2, 1136 24
+              L 1164 74
+              C 1182 106, 1202 123.6, 1250 129.64
+              A 1120 620 0 0 1 2040 503.88
+              L 2040 1080
+              L -40 1080
               Z
             "
           />
           <clipPath id="cat-head-clip">
-            <use href="#cat-head-path" />
+            <use href="#cat-head-fill" />
           </clipPath>
         </defs>
 
-        <g :mask="isHome ? 'url(#cat-head-mask-home)' : 'url(#cat-head-mask-content)'">
-          <!-- Outer ambient lift & clean luminous white center -->
-          <use href="#cat-head-path" fill="#ffffff" filter="url(#cat-head-outer-lift)" />
+        <!-- Outer ambient lift & clean white body below the sweeping arch -->
+        <g mask="url(#cat-head-lift-mask)">
+          <use href="#cat-head-fill" fill="#ffffff" filter="url(#cat-head-outer-lift)" />
+        </g>
 
-          <!-- Uniform perimeter sakura-pink diffusing smoothly inward + deepened ear tips + 3D plush lip -->
-          <g clip-path="url(#cat-head-clip)">
-            <use href="#cat-head-path" stroke="#ffeded" stroke-opacity="0.92" stroke-width="230" filter="url(#cat-head-in-wide)" />
-            <use href="#cat-head-path" stroke="#ffdada" stroke-opacity="0.88" stroke-width="112" filter="url(#cat-head-in-mid)" />
-            <use href="#cat-head-path" stroke="#ffc6c6" stroke-opacity="0.86" stroke-width="40" filter="url(#cat-head-in-tight)" />
-            <rect x="0" y="0" width="1200" height="150" fill="url(#cat-head-ear-tip-tint)" />
-            <use href="#cat-head-path" stroke="url(#cat-head-rim-sheen)" stroke-width="6.5" transform="translate(0, 3.2)" filter="url(#cat-head-sheen-blur)" />
-            <use href="#cat-head-path" stroke="#dca0a8" stroke-opacity="0.34" stroke-width="3" />
-          </g>
+        <!-- Uniform sakura-pink inward gradient + ear-tip deepening + 3D plush rim strictly along the open top contour -->
+        <g clip-path="url(#cat-head-clip)">
+          <use href="#cat-head-contour" stroke="#ffeded" stroke-opacity="0.92" stroke-width="230" filter="url(#cat-head-in-wide)" />
+          <use href="#cat-head-contour" stroke="#ffdada" stroke-opacity="0.88" stroke-width="112" filter="url(#cat-head-in-mid)" />
+          <use href="#cat-head-contour" stroke="#ffc6c6" stroke-opacity="0.86" stroke-width="40" filter="url(#cat-head-in-tight)" />
+          <rect x="0" y="0" width="2000" height="150" fill="url(#cat-head-ear-tip-tint)" />
+          <use href="#cat-head-contour" stroke="url(#cat-head-rim-sheen)" stroke-width="6.5" transform="translate(0, 3.2)" filter="url(#cat-head-sheen-blur)" />
+          <use href="#cat-head-contour" stroke="#dca0a8" stroke-opacity="0.34" stroke-width="3" />
         </g>
       </svg>
 
@@ -136,28 +136,20 @@ const isHome = computed(() => normalizePath(route.path) === '/')
 
 <style scoped>
 .main-container {
-  /* Clip outer backdrop overhang on narrow screens without creating a scroll container that breaks position:sticky */
+  /* Clip the sweeping arch beyond left/right browser boundaries without creating a scroll container */
   overflow-x: clip;
 }
 
 .cat-stage {
-  /* Mobile (<48rem): generous sloping cat-head shoulders wrapping the full oval face & terminal with chin cushion */
-  --cat-head-w: clamp(43rem, 138vw, 52rem);
+  /* Always wider than the viewport so the sweeping dome meets left/right browser edges at a gentle slope, never 90° vertical */
+  --cat-head-w: max(calc(100vw + 14rem), clamp(58rem, calc(85vw + 41.25rem), 134rem));
   margin-top: 0.25rem;
 }
 
 @media (min-width: 48rem) {
   .cat-stage {
-    /* Tablet & desktop: complete unclipped rounded mochi cat head with breathing side margins */
-    --cat-head-w: min(calc(100% - 1rem), 74rem);
     /* Tuck ear tips into the center whitespace of the desktop header while staying clear of nav and viewport top */
     margin-top: calc(-1 * clamp(1.25rem, calc(14vw - 5.75rem), 4.25rem));
-  }
-}
-
-@media (min-width: 64rem) {
-  .cat-stage {
-    --cat-head-w: min(calc(100% - 3rem), 74rem);
   }
 }
 
@@ -168,13 +160,13 @@ const isHome = computed(() => normalizePath(route.path) === '/')
   transform: translateX(-50%);
   width: var(--cat-head-w);
   height: auto;
-  aspect-ratio: 1200 / 820;
+  aspect-ratio: 2000 / 1000;
   display: block;
   z-index: 0;
 }
 
 .page-inner {
-  /* Place content cleanly below the ear crown with generous chin cushion on mobile/tablet and exact balance on desktop */
-  padding-top: clamp(4.25rem, calc(18vw - 2.5rem), 11.4rem);
+  /* Keep widest article header (max-w-5xl), Face terminal, and homepage oval face cleanly below the sweeping arch */
+  padding-top: clamp(4.75rem, calc(10vw + 1.5rem), 10.75rem);
 }
 </style>
