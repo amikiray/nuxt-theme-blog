@@ -2,35 +2,131 @@
   <div class="main-container flex min-h-dvh flex-col">
     <PageHeader />
 
-    <div class="cat-stage flex flex-1 flex-col">
-      <!-- Unified cat-ear + forehead arch cap in normal flow: never clips on wide screens, never detaches on narrow screens -->
-      <div class="cat-cap pointer-events-none select-none" aria-hidden="true">
-        <svg
-          class="cat-ears"
-          viewBox="0 0 360 132"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <linearGradient id="cat-ear-gradient" x1="0" y1="9" x2="0" y2="132" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="var(--color-surface-ear)" />
-              <stop offset="30%" stop-color="var(--color-surface-ear-mid)" />
-              <stop offset="61%" stop-color="var(--color-surface-arch)" />
-              <stop offset="100%" stop-color="var(--color-surface-ear-embed)" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M 2 132 L 2 104.5 Q 37.43 84 49.1 62 L 72.2 18.48 Q 82 0 91.8 18.48 L 114.9 62 Q 126.57 84 148 84 L 212 84 Q 233.43 84 245.1 62 L 268.2 18.48 Q 278 0 287.8 18.48 L 310.9 62 Q 322.57 84 358 104.5 L 358 132 Z"
-            fill="url(#cat-ear-gradient)"
-          />
-        </svg>
-        <div class="cat-arch" />
-      </div>
+    <div class="cat-stage relative flex w-full flex-1 flex-col">
+      <!-- Single continuous edge-to-edge SVG cat-head arch: zero ear-root seams, zero 90° vertical side borders -->
+      <svg
+        class="cat-head-backdrop pointer-events-none select-none overflow-visible"
+        viewBox="0 0 2000 1000"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <!-- Soft warm-rose outer ambient lift strictly along the sweeping upper silhouette -->
+          <filter id="cat-head-outer-lift" x="-10%" y="-15%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="-2" stdDeviation="6" flood-color="#c87782" flood-opacity="0.08" />
+            <feDropShadow dx="0" dy="-5" stdDeviation="15" flood-color="#d48892" flood-opacity="0.11" />
+          </filter>
 
-      <div class="page-content relative z-10 -mt-px flex-1">
-        <div class="page-inner">
-          <slot />
-        </div>
+          <!-- Multi-stage inward blurs producing a uniform sakura-pink rim diffusing smoothly inward -->
+          <filter id="cat-head-in-tight" x="-10%" y="-15%" width="120%" height="130%">
+            <feGaussianBlur stdDeviation="12" />
+          </filter>
+          <filter id="cat-head-in-mid" x="-12%" y="-18%" width="124%" height="136%">
+            <feGaussianBlur stdDeviation="30" />
+          </filter>
+          <filter id="cat-head-in-wide" x="-16%" y="-22%" width="132%" height="144%">
+            <feGaussianBlur stdDeviation="58" />
+          </filter>
+          <filter id="cat-head-sheen-blur" x="-8%" y="-10%" width="116%" height="120%">
+            <feGaussianBlur stdDeviation="2.4" />
+          </filter>
+
+          <!-- Rapid-to-slow deepened blush strictly on upper ear tips melting into the uniform pink rim -->
+          <linearGradient id="cat-head-ear-tip-tint" x1="0" y1="8" x2="0" y2="148" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffa2a2" stop-opacity="0.90" />
+            <stop offset="20%" stop-color="#ffbbbb" stop-opacity="0.56" />
+            <stop offset="48%" stop-color="#ffd2d2" stop-opacity="0.20" />
+            <stop offset="80%" stop-color="#ffe8e8" stop-opacity="0.04" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Soft overhead plush specular sheen hugging the sweeping arch and ears -->
+          <linearGradient id="cat-head-rim-sheen" x1="0" y1="0" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
+            <stop offset="65%" stop-color="#ffffff" stop-opacity="0.62" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35" />
+          </linearGradient>
+
+          <!-- Mask out the lower closing edge of the outer-lift fill so no bottom shadow ever appears -->
+          <linearGradient id="cat-head-lift-fade" x1="0" y1="0" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="70%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="88%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <mask id="cat-head-lift-mask" maskUnits="userSpaceOnUse" x="-160" y="-80" width="2320" height="1140">
+            <rect x="-160" y="-80" width="2320" height="1140" fill="url(#cat-head-lift-fade)" />
+          </mask>
+
+          <!-- Open C1-continuous sweeping top contour (exact elliptical arcs meeting ears tangentially at x=750 & x=1250) -->
+          <path
+            id="cat-head-contour"
+            d="
+              M -40 503.88
+              A 1120 620 0 0 1 750 129.64
+              C 798 123.6, 818 106, 836 74
+              L 864 24
+              Q 878 2, 892 24
+              L 916 68
+              C 932 98, 948 114, 976 114
+              L 1024 114
+              C 1052 114, 1068 98, 1084 68
+              L 1108 24
+              Q 1122 2, 1136 24
+              L 1164 74
+              C 1182 106, 1202 123.6, 1250 129.64
+              A 1120 620 0 0 1 2040 503.88
+            "
+          />
+
+          <!-- Closed interior fill shape beneath the sweeping arch (sides & bottom sit outside the visible border) -->
+          <path
+            id="cat-head-fill"
+            d="
+              M -40 503.88
+              A 1120 620 0 0 1 750 129.64
+              C 798 123.6, 818 106, 836 74
+              L 864 24
+              Q 878 2, 892 24
+              L 916 68
+              C 932 98, 948 114, 976 114
+              L 1024 114
+              C 1052 114, 1068 98, 1084 68
+              L 1108 24
+              Q 1122 2, 1136 24
+              L 1164 74
+              C 1182 106, 1202 123.6, 1250 129.64
+              A 1120 620 0 0 1 2040 503.88
+              L 2040 1080
+              L -40 1080
+              Z
+            "
+          />
+          <clipPath id="cat-head-clip">
+            <use href="#cat-head-fill" />
+          </clipPath>
+        </defs>
+
+        <!-- Outer ambient lift & clean white body below the sweeping arch -->
+        <g mask="url(#cat-head-lift-mask)">
+          <use href="#cat-head-fill" fill="#ffffff" filter="url(#cat-head-outer-lift)" />
+        </g>
+
+        <!-- Uniform sakura-pink inward gradient + ear-tip deepening + 3D plush rim strictly along the open top contour -->
+        <g clip-path="url(#cat-head-clip)">
+          <use href="#cat-head-contour" stroke="#ffeded" stroke-opacity="0.92" stroke-width="230" filter="url(#cat-head-in-wide)" />
+          <use href="#cat-head-contour" stroke="#ffdada" stroke-opacity="0.88" stroke-width="112" filter="url(#cat-head-in-mid)" />
+          <use href="#cat-head-contour" stroke="#ffc6c6" stroke-opacity="0.86" stroke-width="40" filter="url(#cat-head-in-tight)" />
+          <rect x="0" y="0" width="2000" height="150" fill="url(#cat-head-ear-tip-tint)" />
+          <use href="#cat-head-contour" stroke="url(#cat-head-rim-sheen)" stroke-width="6.5" transform="translate(0, 3.2)" filter="url(#cat-head-sheen-blur)" />
+          <use href="#cat-head-contour" stroke="#dca0a8" stroke-opacity="0.34" stroke-width="3" />
+        </g>
+      </svg>
+
+      <!-- Page content above backdrop (no overflow:hidden ancestor so position:sticky TOC works) -->
+      <div class="page-inner relative z-10 flex-1">
+        <slot />
       </div>
     </div>
 
@@ -39,79 +135,38 @@
 </template>
 
 <style scoped>
-.cat-stage {
-  --ear-w: clamp(15rem, 56vw, 28.5rem);
-  /* 84/360 of the 360x132 viewBox rises above the arch peak; the lower 48/360 embeds into the arch */
-  --ear-rise: calc(var(--ear-w) * 84 / 360);
-  --cat-curve: clamp(28px, calc(10vw + 4px), 136px);
-  /* Keep content strictly below the arch edge across 768px–960px viewports while avoiding desktop dead space */
-  --arch-tuck: clamp(0px, calc(var(--cat-curve) - 4.75rem), 3.75rem);
-  /* Single continuous vertical gradient shared by .cat-arch and .page-content so there is zero seam or slope kink */
-  --cat-body-gradient: linear-gradient(
-    to bottom,
-    var(--color-surface-arch) 0%,
-    var(--color-surface) 18%,
-    var(--color-surface-soft) 48%,
-    #fffcfc 76%,
-    #ffffff 100%
-  );
-  --cat-body-gradient-size: 100% 34rem;
+.main-container {
+  /* Clip the sweeping arch beyond left/right browser boundaries without creating a scroll container */
+  overflow-x: clip;
 }
 
-.cat-cap {
-  position: relative;
-  z-index: 0;
+.cat-stage {
+  /* Always wider than the viewport so the sweeping dome meets left/right browser edges at a gentle slope, never 90° vertical */
+  --cat-head-w: max(calc(100vw + 14rem), clamp(58rem, calc(85vw + 41.25rem), 134rem));
   margin-top: 0.25rem;
-  padding-top: var(--ear-rise);
-  /* Two-stage warm rose-mauve ambient lift: smooth falloff without muddy grey seams or hard outlines */
-  filter:
-    drop-shadow(0 -0.1rem 0.35rem color-mix(in srgb, var(--color-accent) 2.5%, var(--color-link) 2.5%))
-    drop-shadow(0 -0.25rem 1.25rem color-mix(in srgb, var(--color-accent) 3%, var(--color-link) 7%));
 }
 
 @media (min-width: 48rem) {
-  .cat-cap {
-    /* Tuck ear tips into the center whitespace of the desktop header while staying clear of the nav and viewport top */
-    margin-top: calc(-1 * clamp(1.25rem, calc(14vw - 5.75rem), 4rem));
+  .cat-stage {
+    /* Tuck ear tips into the center whitespace of the desktop header while staying clear of nav and viewport top */
+    margin-top: calc(-1 * clamp(1.25rem, calc(14vw - 5.75rem), 4.25rem));
   }
 }
 
-.cat-ears {
+.cat-head-backdrop {
   position: absolute;
   top: 0;
   left: 50%;
-  z-index: 0;
   transform: translateX(-50%);
-  width: var(--ear-w);
+  width: var(--cat-head-w);
   height: auto;
-  aspect-ratio: 360 / 132;
+  aspect-ratio: 2000 / 1000;
   display: block;
-}
-
-.cat-arch {
-  position: relative;
-  z-index: 1;
-  height: var(--cat-curve);
-  background-color: #ffffff;
-  background-image: var(--cat-body-gradient);
-  background-repeat: no-repeat;
-  background-size: var(--cat-body-gradient-size);
-  background-position: 0 0;
-  border-top-left-radius: 50% var(--cat-curve);
-  border-top-right-radius: 50% var(--cat-curve);
-}
-
-.page-content {
-  background-color: #ffffff;
-  background-image: var(--cat-body-gradient);
-  background-repeat: no-repeat;
-  background-size: var(--cat-body-gradient-size);
-  /* Align seamlessly with the bottom of .cat-arch, compensating for -mt-px */
-  background-position: 0 calc(-1 * var(--cat-curve) + 1px);
+  z-index: 0;
 }
 
 .page-inner {
-  margin-top: calc(-1 * var(--arch-tuck));
-  padding-top: 0.75rem;
+  /* Keep widest article header (max-w-5xl), Face terminal, and homepage oval face cleanly below the sweeping arch */
+  padding-top: clamp(4.75rem, calc(10vw + 1.5rem), 10.75rem);
 }
 </style>
