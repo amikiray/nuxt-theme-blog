@@ -57,9 +57,30 @@ const isBlogRoute = computed(() => route.path === '/blog' || route.path.startsWi
 .title {
   font-size: clamp(1.05rem, 4.8vw, 2.25rem);
   line-height: 1.25;
-  padding-right: clamp(0.25rem, 1vw, 0.5rem);
-  border-right: clamp(0.4rem, 1.4vw, 0.75rem) solid var(--color-link);
-  animation: blink 1.4s ease-in-out infinite;
+}
+
+.title::after {
+  content: '';
+  display: inline-block;
+  box-sizing: border-box;
+  width: 0.38em;
+  height: 1.02em;
+  margin-left: 0.14em;
+  /* Align top & bottom flush with PacfontGood rendered ink bounds */
+  vertical-align: -0.22em;
+  border: max(1.5px, 0.055em) solid var(--color-link);
+  border-radius: max(1.5px, 0.055em);
+  background-color: color-mix(in srgb, var(--color-link) 18%, transparent);
+  transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+  animation: terminal-blink 1.06s steps(1, end) infinite;
+}
+
+.title:hover::after,
+.title:focus-visible::after {
+  animation: none;
+  opacity: 1;
+  background-color: var(--color-link);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-link) 32%, transparent);
 }
 
 .nav-list {
@@ -76,21 +97,20 @@ const isBlogRoute = computed(() => route.path === '/blog' || route.path.startsWi
   color: var(--color-link);
 }
 
-@keyframes blink {
-  0%, 35% {
-    border-right-color: var(--color-link);
+@keyframes terminal-blink {
+  0%, 100% {
+    opacity: 1;
   }
-  55%, 80% {
-    border-right-color: transparent;
-  }
-  100% {
-    border-right-color: var(--color-link);
+  50% {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .title {
+  .title::after {
     animation: none;
+    opacity: 1;
+    transition: none;
   }
 }
 </style>
