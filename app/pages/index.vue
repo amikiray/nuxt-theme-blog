@@ -30,11 +30,11 @@ useSeoMeta({
           aria-hidden="true"
         >
           <defs>
-            <!-- Wide seamless sakura-pink hood cushion melting out into the page's cat-head gradient -->
-            <radialGradient id="cat-face-hood-swell" cx="50%" cy="46%" r="54%">
-              <stop offset="56%" stop-color="#ffcbcb" stop-opacity="0.88" />
-              <stop offset="72%" stop-color="#ffe0e0" stop-opacity="0.52" />
-              <stop offset="88%" stop-color="#fff0f0" stop-opacity="0.18" />
+            <!-- Compact sakura-pink outer halo hugging the face opening without overlapping the cat ears -->
+            <radialGradient id="cat-face-hood-swell" cx="50%" cy="50%" r="50%">
+              <stop offset="85%" stop-color="#ffcaca" stop-opacity="0.68" />
+              <stop offset="91%" stop-color="#ffdfdf" stop-opacity="0.30" />
+              <stop offset="96%" stop-color="#fff0f0" stop-opacity="0.08" />
               <stop offset="100%" stop-color="#fff8f8" stop-opacity="0" />
             </radialGradient>
 
@@ -73,8 +73,8 @@ useSeoMeta({
             </clipPath>
           </defs>
 
-          <!-- Seamless ambient sakura-pink hood swell around the face opening (no hard outer edge) -->
-          <ellipse class="cat-hood-swell" cx="212" cy="156" rx="312" ry="236" fill="url(#cat-face-hood-swell)" />
+          <!-- Compact ambient sakura-pink ring shadow around the face opening (kept clear of the ear arch) -->
+          <ellipse class="cat-hood-swell" cx="212" cy="162" rx="236" ry="177" fill="url(#cat-face-hood-swell)" />
 
           <!-- Subtle plush rim highlight along the lower outer hood lip -->
           <ellipse cx="212" cy="162" rx="206" ry="154" stroke="url(#cat-face-rim-light)" stroke-width="3.8" />
