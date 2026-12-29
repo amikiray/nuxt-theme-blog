@@ -13,9 +13,12 @@
         >
           <defs>
             <linearGradient id="cat-ear-gradient" x1="0" y1="9" x2="0" y2="132" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="var(--color-surface-ear)" />
-              <stop offset="30%" stop-color="var(--color-surface-ear-mid)" />
+              <stop offset="0%" stop-color="var(--color-surface-ear-tip)" />
+              <stop offset="10%" stop-color="var(--color-surface-ear-upper)" />
+              <stop offset="22%" stop-color="var(--color-surface-ear-mid)" />
+              <stop offset="38%" stop-color="var(--color-surface-ear-lower)" />
               <stop offset="61%" stop-color="var(--color-surface-arch)" />
+              <stop offset="80%" stop-color="#ffeded" />
               <stop offset="100%" stop-color="var(--color-surface-ear-embed)" />
             </linearGradient>
           </defs>
@@ -46,16 +49,18 @@
   --cat-curve: clamp(28px, calc(10vw + 4px), 136px);
   /* Keep content strictly below the arch edge across 768px–960px viewports while avoiding desktop dead space */
   --arch-tuck: clamp(0px, calc(var(--cat-curve) - 4.75rem), 3.75rem);
-  /* Single continuous vertical gradient shared by .cat-arch and .page-content so there is zero seam or slope kink */
+  /* Double-exponential ease-out gradient shared by .cat-arch and .page-content: matches SVG at y=84..132 and fades slowly down the cat body */
   --cat-body-gradient: linear-gradient(
     to bottom,
     var(--color-surface-arch) 0%,
-    var(--color-surface) 18%,
-    var(--color-surface-soft) 48%,
-    #fffcfc 76%,
+    var(--color-surface-ear-embed) 10%,
+    var(--color-surface-soft) 24%,
+    #fff8f8 42%,
+    #fffbfb 62%,
+    #fffdfd 82%,
     #ffffff 100%
   );
-  --cat-body-gradient-size: 100% 34rem;
+  --cat-body-gradient-size: 100% 38rem;
 }
 
 .cat-cap {
