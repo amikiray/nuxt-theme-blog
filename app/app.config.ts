@@ -7,7 +7,7 @@ export default defineAppConfig({
     author: 'amikiray',
     githubUrl: 'https://github.com/amikiray',
     repoUrl: 'https://github.com/amikiray/nuxt-theme-blog',
-    copyright: '© 2014-2026',
+    copyright: '© 2014-2333',
     siteName: 'meowoo.com',
     locale: 'en-US',
   },
