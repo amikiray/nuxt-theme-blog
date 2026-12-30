@@ -136,8 +136,8 @@
 
 <style scoped>
 .main-container {
-  /* Clip the sweeping arch beyond left/right browser boundaries without creating a scroll container */
-  overflow-x: clip;
+  /* Clip horizontal arch overhang and vertical backdrop tail without creating a scroll container (keeps position:sticky TOC working) */
+  overflow: clip;
 }
 
 .cat-stage {
