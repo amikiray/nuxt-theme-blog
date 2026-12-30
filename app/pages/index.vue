@@ -38,11 +38,11 @@ useSeoMeta({
               <stop offset="100%" stop-color="#fff8f8" stop-opacity="0" />
             </radialGradient>
 
-            <!-- Soft porcelain-white dome for the inner oval face -->
+            <!-- Soft warm peach-milk dome for the inner oval face -->
             <radialGradient id="cat-face-skin" cx="50%" cy="46%" r="56%">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="78%" stop-color="#fffcfa" />
-              <stop offset="100%" stop-color="#fff4ee" />
+              <stop offset="0%" stop-color="#fff7f2" />
+              <stop offset="66%" stop-color="#ffece3" />
+              <stop offset="100%" stop-color="#fcdad0" />
             </radialGradient>
 
             <!-- Overhead light catching only the lower outer lip of the recessed hood opening -->
@@ -205,14 +205,14 @@ useSeoMeta({
 }
 
 .cat-muzzle {
-  fill: var(--color-surface-ear-tip, #ffb6b6);
-  opacity: 0.56;
+  fill: #f5a0a0;
+  opacity: 0.58;
   transition: opacity 0.42s var(--ease-silk);
 }
 
 .cat-face:hover .cat-muzzle,
 .cat-face:focus-visible .cat-muzzle {
-  opacity: 0.72;
+  opacity: 0.74;
 }
 
 .cat-pupil {
