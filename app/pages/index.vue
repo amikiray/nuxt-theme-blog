@@ -11,7 +11,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="relative flex flex-col items-center px-4 pb-12 text-center md:pb-16">
+  <main class="relative flex flex-col items-center px-4 pb-4 text-center md:pb-6">
     <h1 class="sr-only">{{ blog.title }}</h1>
 
     <!-- Pin the ω mouth to the exact same Y offset as CatMouth below Face on /blog -->

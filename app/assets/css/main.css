@@ -41,7 +41,6 @@
 
   html {
     scroll-behavior: smooth;
-    scrollbar-gutter: stable;
     overflow-x: clip;
     font-family: var(--font-sans);
     color: var(--color-ink);
